@@ -71,3 +71,48 @@ upper = Q3+(1.5*IQR)
 outlier = df[(df["Attendance"]<lower) | (df["Attendance"]>upper)]
 print(outlier)
 #Outliers also contribute to statics and significantly affect the correlation . They can be true as well.
+print(df.dtypes)
+print(df["Branch"].unique())
+print(df["Branch"].value_counts())
+df["Branch_code"] = df["Branch"].replace({
+    "CSE" : 0,
+    "MnC" : 1,
+    "ECE" : 2
+})
+df["Branch_code"] = df["Branch_code"].astype(int)
+print(df[["Branch","Branch_code"]])
+print(df.dtypes)
+import numpy as np
+import pandas as pd
+data = {
+    "Name" : ["A","B","C","D","E","F","A"],
+    "Branch" : ["CSE","ECE","MnC","CSE","ECE",np.nan,"CSE"],
+    "Marks" : [80,np.nan,95,70,110,85,80],
+    "Attendance" : [90,85,np.nan,75,95,80,90]
+}
+df = pd.DataFrame(data)
+print(len(df))
+print(df.isnull().sum())
+df["Branch"] = df["Branch"].fillna(df["Branch"].mode().iloc[0])
+df["Marks"] = df["Marks"].fillna(df["Marks"].median())
+df["Attendance"] = df["Attendance"].fillna(df["Attendance"].median())
+df = df.drop_duplicates()
+Q1 = df["Marks"].quantile(0.25)
+Q3 = df["Marks"].quantile(0.75)
+IQR = Q3-Q1
+lower = Q1 - 1.5*IQR
+upper = Q3 + 1.5*IQR
+outlier = df[(df["Marks"]<lower)|(df["Marks"]>upper)]
+print(outlier)
+df["Branch_Code"] = df["Branch"].replace({
+    "CSE" : 0,
+    "MnC" : 1,
+    "ECE" : 2
+})
+df["Branch_Code"] = df["Branch_Code"].astype(int)
+df["Performance"] = "Needs Improvement"
+df.loc[(df["Marks"]>=75)&(df["Marks"]<90),"Performance"] = df["Performance"].replace("Needs Improvement","Good")
+df.loc[df["Marks"]>=90,"Performance"] = df["Performance"].replace("Needs Improvement","Excellent")
+print(len(df))
+print(df)
+#Deleting outlier will affect correlation and statistics
