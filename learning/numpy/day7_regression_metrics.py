@@ -27,8 +27,9 @@ def r2_score(y_actual,y_predicted):
     if ss_tot == 0 :
         raise ValueError("Undefined for constant actual values")
     return 1-(ss_res/ss_tot)
-y_actual = np.array([10, 10, 10, 10, 10])
-y_predicted = np.array([10, 10, 10, 10,10])
-print(mean_absolute_error(y_actual,y_predicted))    
-print(mean_squared_error(y_actual,y_predicted))
-print(r2_score(y_actual,y_predicted))
+if __name__ == "__main__" :
+    y_actual = np.array([10, 10, 10, 10, 10])
+    y_predicted = np.array([10, 10, 10, 10,10])
+    print(mean_absolute_error(y_actual,y_predicted))    
+    print(mean_squared_error(y_actual,y_predicted))
+    print(r2_score(y_actual,y_predicted))
